@@ -10,10 +10,10 @@ except ImportError:
     print("Please install PySide6 to use this application.")
     exit(1)
 
-from PySide6.QtCore import Signal, Qt, QRect, QFile, QIODevice, QEvent  # type: ignore
-from PySide6.QtGui import QPainter, QPen  # type: ignore
-from PySide6.QtUiTools import QUiLoader  # type: ignore
-from PySide6.QtWidgets import (  # type: ignore
+from PySide6.QtCore import Signal, Qt, QRect, QFile, QIODevice, QEvent
+from PySide6.QtGui import QPainter, QPen
+from PySide6.QtUiTools import QUiLoader
+from PySide6.QtWidgets import (
     QApplication,
     QMainWindow,
     QWidget,
@@ -46,7 +46,7 @@ from siebenapp.switchable_view import ToggleSwitchableView
 from siebenapp.open_view import ToggleOpenView
 from siebenapp.render import Renderer, GeometryProvider, render_lines, GoalsHolder
 from siebenapp.system import load, split_long
-from siebenapp.ui.goalwidget import Ui_GoalBody  # type: ignore
+from siebenapp.ui.goalwidget import Ui_GoalBody
 from siebenapp.zoom_view import ToggleZoom
 
 
