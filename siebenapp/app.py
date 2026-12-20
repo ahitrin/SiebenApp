@@ -4,6 +4,12 @@ from argparse import ArgumentParser
 from os.path import dirname, join, realpath
 from typing import Any
 
+try:
+    from PySide6.QtCore import Qt
+except ImportError:
+    print("Please install PySide6 to use this application.")
+    exit(1)
+
 from PySide6.QtCore import Signal, Qt, QRect, QFile, QIODevice, QEvent  # type: ignore
 from PySide6.QtGui import QPainter, QPen  # type: ignore
 from PySide6.QtUiTools import QUiLoader  # type: ignore
