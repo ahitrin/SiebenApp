@@ -15,7 +15,7 @@ gui = [
     "PySide6 (>= 6.12.1)"
 ]
 cli = []
-all = ["SiebenApp[gui, cli]"]
+all = ["PySide6"]
 
 [project.gui-scripts]
 sieben = "siebenapp.app:main"
