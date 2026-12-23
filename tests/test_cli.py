@@ -53,6 +53,22 @@ def test_simple_scenario() -> None:
     verify_file(io)
 
 
+def test_filter() -> None:
+    commands = [
+        "a intermediate",
+        "2",
+        "a Subtask",
+        "f subt",
+        "3",
+        "c",
+    ]
+    io = DummyIO(commands)
+    db_name = ":memory:"
+    goals = load(db_name, update_message)
+    loop(io, goals, db_name)
+    verify_file(io)
+
+
 def test_complex_scenario() -> None:
     commands = [
         "r Cover all current features",

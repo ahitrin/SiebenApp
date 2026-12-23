@@ -1,0 +1,35 @@
+----------------------------------------
+1[ ]>Rename me
+> a intermediate
+
+----------------------------------------
+1   >Rename me [2 /  | ]
+2[ ] intermediate
+> 2
+
+----------------------------------------
+1   _Rename me [2 /  | ]
+2[ ]>intermediate
+> a Subtask
+
+----------------------------------------
+1   _Rename me [2 /  | ]
+2   >intermediate [3 /  | ]
+3[ ] Subtask
+> f subt
+
+----------------------------------------
+1   _Rename me [2 /  | ]
+2   >intermediate [3 /  | ]
+3[ ] Subtask [Filter: subt]
+> 3
+
+----------------------------------------
+2[ ]>Subtask [Filter: subt]
+1   _Rename me
+> c
+
+----------------------------------------
+     Filter by 'subt'
+1   >Rename me
+*USER BREAK*

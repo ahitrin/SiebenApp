@@ -336,24 +336,26 @@ class GoalsHolder:
         return result, delta
 
     def _calculate_delta(self, new_result: RenderResult) -> list[GoalId]:
-        if len(self.previous.rows) == len(new_result.rows):
-            for old_row in self.previous.rows:
-                new_row = new_result.by_id(old_row.goal_id)
-                if old_row != new_row:
-                    # eager exit on any change in rows
-                    return []
-            result: list[GoalId] = []
-            if (
-                self.previous.global_opts[OPTION_SELECT]
-                != new_result.global_opts[OPTION_SELECT]
-            ):
-                result.append(self.previous.global_opts[OPTION_SELECT])
-                result.append(new_result.global_opts[OPTION_SELECT])
-            if (
-                self.previous.global_opts[OPTION_PREV_SELECT]
-                != new_result.global_opts[OPTION_PREV_SELECT]
-            ):
-                result.append(self.previous.global_opts[OPTION_PREV_SELECT])
-                result.append(new_result.global_opts[OPTION_PREV_SELECT])
-            return result
-        return []
+        """Calculate partial delta, if applicable. Empty result means a need for full update."""
+        if len(self.previous.rows) != len(new_result.rows):
+            return []
+        if any(
+            (old_row.goal_id not in new_result.index)
+            or new_result.by_id(old_row.goal_id) != old_row
+            for old_row in self.previous.rows
+        ):
+            return []
+        result: list[GoalId] = []
+        if (
+            self.previous.global_opts[OPTION_SELECT]
+            != new_result.global_opts[OPTION_SELECT]
+        ):
+            result.append(self.previous.global_opts[OPTION_SELECT])
+            result.append(new_result.global_opts[OPTION_SELECT])
+        if (
+            self.previous.global_opts[OPTION_PREV_SELECT]
+            != new_result.global_opts[OPTION_PREV_SELECT]
+        ):
+            result.append(self.previous.global_opts[OPTION_PREV_SELECT])
+            result.append(new_result.global_opts[OPTION_PREV_SELECT])
+        return result
