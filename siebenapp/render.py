@@ -337,25 +337,15 @@ class GoalsHolder:
 
     def _calculate_delta(self, new_result: RenderResult) -> list[GoalId]:
         """Calculate partial delta, if applicable. Empty result means a need for full update."""
-        if len(self.previous.rows) != len(new_result.rows):
-            return []
-        if any(
-            (old_row.goal_id not in new_result.index)
-            or new_result.by_id(old_row.goal_id) != old_row
-            for old_row in self.previous.rows
-        ):
+        if self.previous.rows != new_result.rows:
             return []
         result: list[GoalId] = []
-        if (
-            self.previous.global_opts[OPTION_SELECT]
-            != new_result.global_opts[OPTION_SELECT]
-        ):
-            result.append(self.previous.global_opts[OPTION_SELECT])
-            result.append(new_result.global_opts[OPTION_SELECT])
-        if (
-            self.previous.global_opts[OPTION_PREV_SELECT]
-            != new_result.global_opts[OPTION_PREV_SELECT]
-        ):
-            result.append(self.previous.global_opts[OPTION_PREV_SELECT])
-            result.append(new_result.global_opts[OPTION_PREV_SELECT])
+        old_select = self.previous.global_opts[OPTION_SELECT]
+        new_select = new_result.global_opts[OPTION_SELECT]
+        if old_select != new_select:
+            result.extend([old_select, new_select])
+        old_prev_select = self.previous.global_opts[OPTION_PREV_SELECT]
+        new_prev_select = new_result.global_opts[OPTION_PREV_SELECT]
+        if old_prev_select != new_prev_select:
+            result.extend([old_prev_select, new_prev_select])
         return result
